@@ -1,0 +1,49 @@
+/* Dot material. One surface for every box on the page, printed rather than glass: a solid panel a
+   shade off the page, a rim made of dots, and halftone shading that gathers in the top-left corner
+   the way light falls on it. Colours come from the tokens in style.css, so it works in both themes.
+
+   Same class names as the liquid glass it replaced (.lg, .lg.thick, .lg-dot), so css/glass.css can
+   be linked instead to bring the glass back.
+
+   The rim is a band of a dot grid fixed to the box's top-left corner, not a dotted border: as a box
+   grows, its dots stay put and new ones appear at the edge, instead of all of them sliding along.
+   The material sets no position: give each element its own (absolute, fixed or relative). */
+.lg {
+  isolation: isolate;
+  border-radius: var(--r, 24px);
+  background: var(--panel);
+  box-shadow: 0 18px 46px rgba(var(--shade), 0.42);
+}
+.lg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 3px;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(var(--fg), 0.72) 1px, rgba(var(--fg), 0) 1.45px) 1.5px 1.5px / 5px 5px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.lg::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(circle, rgba(var(--fg), 0.2) 0.95px, rgba(var(--fg), 0) 1.4px) 0 0 / 6px 6px;
+  -webkit-mask: radial-gradient(130% 110% at 0% 0%, #000 0%, rgba(0, 0, 0, 0.35) 30%, transparent 62%);
+  mask: radial-gradient(130% 110% at 0% 0%, #000 0%, rgba(0, 0, 0, 0.35) 30%, transparent 62%);
+}
+.lg.thick {
+  box-shadow: 0 22px 60px rgba(var(--shade), 0.55);
+}
+.lg.thick::before {
+  background-image: radial-gradient(circle, rgba(var(--fg), 0.9) 1.1px, rgba(var(--fg), 0) 1.55px);
+}
+.lg-dot {
+  --r: 50%;
+}
