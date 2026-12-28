@@ -219,6 +219,8 @@ html:has(#productSearch[open]) { overflow: hidden; }
   #productSearch[data-found] #searchStatus {margin:17px 0 }
 }
 @media(max-width:380px) {
+  #productSearch[data-found] .search-head [data-brand] {display:none }
+  #productSearch[data-found] .search-head button {white-space:nowrap }
   #productSearch[data-found] #editSearch {font-size:12px;padding:0 3px }
   #newSearch span {display:none }
   #searchForm .try-btn {font-size:13px;padding:0 12px }
@@ -241,6 +243,36 @@ html:has(#productSearch[open]) { overflow: hidden; }
   color: var(--ink2); background: none; cursor: pointer; font-size: 14px;
 }
 .finding-cancel:hover { color: var(--ink); border-color: var(--blue); }
+.search-wrap:has(.web-wait, #webHeading) { max-width: 860px; }
+.web-wait { padding-top: 8vh; text-align: center; }
+.web-wait .finding-cancel { margin-top: 24px; }
+.web-wait::before {
+  content: ''; display: block; width: 32px; height: 32px; margin: 0 auto 22px;
+  border: 3px dotted var(--line3); border-top-color: var(--blue); border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .web-wait::before { animation: web-spin 1.6s linear infinite; }
+  @keyframes web-spin { to { transform: rotate(360deg); } }
+}
+.web-sources { min-width: 0; grid-column: 1 / -1; }
+details.web-sources { border-top: 1px solid var(--line2); padding-top: 20px; }
+.web-sources summary { cursor: pointer; font-size: 21px; font-weight: 550; letter-spacing: -.03em; }
+.web-query { font-size: clamp(18px,2vw,24px); line-height: 1.25; letter-spacing: -.025em; }
+.web-note { margin: 8px 0 22px; font-size: 14px; line-height: 1.5; color: var(--ink2); }
+.web-links { list-style: none; padding: 0; border-bottom: 1px solid var(--line2); }
+.web-links a {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 18px;
+  align-items: center; padding: 16px 10px; border-top: 1px solid var(--line2);
+  text-decoration: none; color: var(--ink); scroll-margin-top: 78px;
+}
+.web-host { font-size: 13px; color: var(--ink2); }
+.web-links strong { font-size: clamp(17px,1.8vw,21px); line-height: 1.3; font-weight: 530; letter-spacing: -.02em; }
+.web-arrow {
+  grid-area: 1 / 2 / 3; width: 36px; height: 36px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--s1); font-size: 19px;
+}
+.web-links a:is(:hover,:focus-visible) .web-arrow { color: var(--bg); background: var(--ink); }
+.web-links a:is(:hover,:focus-visible) strong { text-decoration: underline; text-underline-offset: .2em; }
 .finding-body {
   --high: clamp(300px,46svh,520px);
   display: grid; grid-template-columns: calc((100% - clamp(26px,3.6vw,60px)) * .2642 - 1.5px) minmax(0,1fr);

@@ -14,6 +14,17 @@
   <link rel="stylesheet" href="css/polish.css" />
   <link rel="stylesheet" href="css/search.css" />
   <script>if(new URLSearchParams(location.search).get('theme')==='light')document.documentElement.dataset.theme='light';</script>
+<style>
+    .island .live-entry {display:grid;align-content:center;text-align:center;line-height:1.12;
+      min-height:40px;padding:0 9px;font-size:13px;font-weight:570;color:var(--blue)}
+    .live-entry small {margin-top:2px;font-size:10px;color:var(--ink2);font-weight:450}
+    .live-entry:hover,.live-entry:focus-visible {color:var(--ink)}
+    @media(max-width:380px) {
+      .island .live-entry {padding-inline:4px;font-size:12px}
+      .island .brand {padding-right:1px}
+      .island .isl-cta {padding-inline:12px}
+    }
+  </style>
 </head>
 <body>
   <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -31,6 +42,7 @@
       </nav>
       <div class="isl-ch" id="islCh"><span class="isl-hl" id="islHl"></span></div>
     </div>
+    <!-- Optional live app --><a class="live-entry" href="https://findai-production.up.railway.app/" target="_blank" rel="noopener noreferrer" title="Opens the invite-only search in a new tab">Live search ↗<small>Invite only</small></a>
     <button type="button" class="isl-cta" id="openSearch" aria-haspopup="dialog">Play demo</button>
     <i class="isl-prog" id="islProg"></i>
   </header>
@@ -155,7 +167,7 @@
           </button>
           <button type="submit" class="try-btn">Search <span>↑</span></button>
         </form>
-        <div class="try-meta"><a href="link-workflow.html">How it works ↗</a><a href="benchmark.html">Benchmarks ↗</a><a href="#story" data-jump="6.56">Replay the search demo</a></div>
+        <div class="try-meta"><a href="https://findai-production.up.railway.app/" target="_blank" rel="noopener noreferrer" title="Opens the invite-only search in a new tab">Live search · Invite only ↗</a><a href="link-workflow.html">How it works ↗</a><a href="benchmark.html">Benchmarks ↗</a><a href="#story" data-jump="6.56">Replay the search demo</a></div>
       </div>
       <footer class="foot">
         <span><span data-brand>find.ai</span> · Portfolio demo</span>
