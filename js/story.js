@@ -1324,6 +1324,7 @@
   const heroGo = omni.querySelector('.omni-go');
   const tryForm = $('tryForm');
   const tryInput = $('tryInput');
+  let draft;
   if (offline) {
     $('omniPh').textContent = 'Play the search demo';
     openSearch.textContent = 'Play demo';
@@ -1348,13 +1349,19 @@
     }
     stopSearch();
     window.openProductSearch({ link: input?.value.trim() });
+    draft = null;
   }
   function uploadProductPhoto() {
     stopSearch();
+    draft = null;
     window.openProductSearch({ upload: true });
   }
   if (portfolio) heroInput.addEventListener('click', () => submitLink());
-  openSearch.addEventListener('click', () => submitLink());
+  // The header Search button should use the link the shopper just entered.
+  for (const input of [heroInput, tryInput]) {
+    input.addEventListener('input', () => { draft = input; });
+  }
+  openSearch.addEventListener('click', () => submitLink(draft));
   heroInput.addEventListener('input', () => omni.classList.toggle('has-value', !!heroInput.value));
   heroGo.addEventListener('click', () => submitLink(heroInput));
   $('heroPhoto').addEventListener('click', uploadProductPhoto);
